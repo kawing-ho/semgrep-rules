@@ -15,14 +15,11 @@ $ semgrep --config /path/to/semgrep-rules/semgreprule.yml --dataflow-traces
 ```
 
 <details>
-    <summary>Dataflow tracing example</summary>
+<summary>Dataflow tracing examples</summary>
 
-    ## Web Playground view
-
-    ![semgrep-playground](https://i.ibb.co/LXcjthyY/semgrep-playground.png)
-
-    ## CLI view
-    ![cli-tracing](https://i.ibb.co/23h4bNZj/semgrep-cli.png)
+| Web Playground view | CLI view |
+| --- | --- |
+| ![semgrep-playground](https://i.ibb.co/LXcjthyY/semgrep-playground.png) | ![cli-tracing](https://i.ibb.co/23h4bNZj/semgrep-cli.png)  
 
 </details>
 
