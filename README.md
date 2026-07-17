@@ -42,6 +42,7 @@ $ semgrep --config /path/to/semgrep-rules/ .
 | [vitejs-process-env-direct-use-tainted.yaml](javascript/vitejs-process-env-direct-use-tainted.yaml) |  yes  | [🛝🔗](https://semgrep.dev/playground/r/WAUl7zo/rules.vitejs-process-env-direct-use-tainted) |   🟥   |     🌕     | Directly passing `process.env` to ViteJS is dangerous as backend environment variables may be leaked into frontend JS bundles. |
 | [vitejs-loadenv-direct-use.yaml](javascript/vitejs-loadenv-direct-use.yaml) |   | [🛝🔗](https://semgrep.dev/playground/r/8GUq3Ae/rules.vitejs-loadenv-direct-use) |   🟥   |     🌕     | Directly passing `process.env` to ViteJS via an empty prefix `loadEnv` call matches all environment variables. This could potentially result in backend  environment variables being leaked into frontend JS bundles. |
 | [vitejs-loadenv-direct-use-tainted.yaml](javascript/vitejs-loadenv-direct-use-tainted.yaml) | yes  | [🛝🔗](https://semgrep.dev/playground/r/2ZUQR3b/rules.vitejs-loadenv-direct-use-tainted) |   🟥   |     🌕     | Directly passing `process.env` to ViteJS via an empty prefix `loadEnv` call matches all environment variables. This could potentially result in backend  environment variables being leaked into frontend JS bundles. |
+| [nextjs-auth0](javascript/nextjs-auth0) | yes | |   🟧  | 🌕 | Session information may be exposed within the frontend DOM via improper usage of props |
 
 > [!IMPORTANT]
 > Hopefully more stuff will get added later on!  :)
