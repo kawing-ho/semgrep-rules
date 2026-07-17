@@ -1,0 +1,169 @@
+rules:
+  - id: nextjs-auth0
+    mode: taint
+    languages:
+      - typescript
+      - javascript
+    severity: WARNING
+    message: Session information may be exposed within the frontend DOM via improper
+      usage of props.
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  function getInitialProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  async function getInitialProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getInitialProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getInitialProps = async (...) => {
+                    ...
+                  } 
+              - pattern-inside: |
+                  const getInitialProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  const getInitialProps = async (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  function getServerSideProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  async function getServerSideProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getServerSideProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getServerSideProps = async (...) => {
+                    ...
+                  } 
+              - pattern-inside: |
+                  const getServerSideProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  const getServerSideProps = async (...) => {
+                    ...
+                  }          
+              - pattern-inside: |
+                  function getStaticProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  async function getStaticProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getStaticProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getStaticProps = async (...) => {
+                    ...
+                  } 
+              - pattern-inside: |
+                  const getStaticProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  const getStaticProps = async (...) => {
+                    ...
+                  }                          
+          - pattern-either:
+              - pattern: |
+                  await $PROVIDER.getSession(...)
+              - pattern: |
+                  $PROVIDER.getSession(...)
+              - pattern: |
+                  await $PROVIDER.getAccessToken(...)
+              - pattern: |
+                  $PROVIDER.getAccessToken(...)                  
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  function getInitialProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  async function getInitialProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getInitialProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getInitialProps = async (...) => {
+                    ...
+                  } 
+              - pattern-inside: |
+                  const getInitialProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  const getInitialProps = async (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  function getServerSideProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  async function getServerSideProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getServerSideProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getServerSideProps = async (...) => {
+                    ...
+                  } 
+              - pattern-inside: |
+                  const getServerSideProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  const getServerSideProps = async (...) => {
+                    ...
+                  }          
+              - pattern-inside: |
+                  function getStaticProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  async function getStaticProps(...) {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getStaticProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  $OBJ.getStaticProps = async (...) => {
+                    ...
+                  } 
+              - pattern-inside: |
+                  const getStaticProps = (...) => {
+                    ...
+                  }
+              - pattern-inside: |
+                  const getStaticProps = async (...) => {
+                    ...
+                  }  
+          - pattern: return {..., $S}
